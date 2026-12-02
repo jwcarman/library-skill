@@ -7,8 +7,20 @@ description: Writes, improves and measures the Claude Code skill a library ships
 
 A library's skill is for agents *using* the library in someone's project: it exists to make them
 build correctly, first time, at low cost. It is not the library's contributor guide (`AGENTS.md`)
-and not its human guides condensed. General skill writing (structure, frontmatter, triggering) is
-`skill-creator`'s job; this skill is the method that made one measurably work.
+and not its human guides condensed.
+
+**First, load `skill-creator`** (or `superpowers:writing-skills`, which carries Anthropic's
+skill-authoring best practices): this skill adds to those rules and does not repeat them. The ones a
+library's skill breaks most, all checked by `scripts/check-structure.mjs`:
+
+- The description, in the third person, says what the skill does and when to use it (≤ 1,024
+  characters): it is the only text an agent sees before choosing the skill.
+- SKILL.md's body stays under 500 lines; detail goes in `references/`.
+- References are one level deep: SKILL.md links every one. Agents read a file reached through
+  another file only in part (`head -100`), so what a job needs is in the file SKILL.md sends it to.
+- A reference over 100 lines opens with `## Contents`, one item per `##` heading: a partial read
+  still shows all it covers, and the heading is what the agent searches for to read one section.
+- One term per idea throughout; no dated text outside an upgrading or "old patterns" section.
 
 ## Why this method
 
@@ -23,6 +35,8 @@ roux's skill, Haiku on a new app, 30 runs each, rules written before each run:
 Wording for agents cut cost 70% but not failures. Failures came from what agents could not check
 (their sandbox had no Docker) and what they copied from the skill's own examples. The jump to 28 came
 from complete, CI-built examples, tests in the recipe that reach every branch, and a check script.
+Those are measured. The card order (purpose, rules, names, steps, example, check, pitfalls) and the
+word budgets are house style: consistent, never measured on their own.
 Details and file paths: `references/roux-example.md` (~900 tokens).
 
 ## The process
@@ -56,6 +70,7 @@ Copy them into the library (a `skill-tools/` or `scripts/` folder) and adapt eve
 
 | Script | Does |
 | --- | --- |
+| `scripts/check-structure.mjs` | the best practices above: frontmatter, SKILL.md's length, every reference linked, `## Contents` in long references, size labels |
 | `scripts/check-names.mjs` | every public Java type and TS export appears in backticks in the docs you name |
 | `scripts/check.sh` | the agents' gate: finds the build, formatter, generated files and frontend, runs what exists, lists what it skipped |
 | `scripts/check-recipe.sh` | writes the recipe's marked blocks into a copy of the fixture and runs its build |
@@ -74,7 +89,7 @@ Copy them into the library (a `skill-tools/` or `scripts/` folder) and adapt eve
 - **State the version it covers** in the skill, and how to tell the project's version.
 - **Don't trust a skill you haven't measured.** A rewrite that reads better can do no better; roux's
   first rewrite did not.
-- **Keep the names check and the recipe build in CI**, so a renamed API breaks the build, not the
+- **Keep the structure check, the names check and the recipe build in CI**, so a renamed API breaks the build, not the
   agents.
 - **Never suppress warnings; no star imports**, in anything the skill shows or ships.
 

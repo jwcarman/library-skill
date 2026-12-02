@@ -1,7 +1,7 @@
 # Step 3: give agents checks, and check the skill
 
-Three checks. One the agents run (`check.sh`), two the library's CI runs on the skill itself
-(`check-recipe.sh`, `check-names.mjs`). Copy each script from this skill's `scripts/` into the
+Four checks. One the agents run (`check.sh`), three the library's CI runs on the skill itself
+(`check-recipe.sh`, `check-names.mjs`, `check-structure.mjs`). Copy each script from this skill's `scripts/` into the
 library and adapt every `ADAPT:` line.
 
 ## The agents' check: `check.sh`
@@ -56,6 +56,12 @@ an agent can find each by name and a new API cannot ship undocumented to agents.
 - Also worth adding (roux has them in `check-guides.mjs`): every import a reference shows is a real
   export; every reference's size label in SKILL.md is within 20% of the file.
 
+## The structure check: `check-structure.mjs`
+
+`node check-structure.mjs <skill dir>`: the authoring best practices as a failing check (SKILL.md's
+frontmatter and length, every reference linked, `## Contents` matching the headings of each file
+over 100 lines, size labels within 20%). Nothing to adapt.
+
 ## Steps
 
 1. Copy `check.sh`; fill its `ADAPT:` lines (generated files, XML or other files to parse); prove it
@@ -63,7 +69,8 @@ an agent can find each by name and a new API cannot ship undocumented to agents.
 2. Mark the recipe's blocks; write the fragments file from `check-recipe-fragments.example.py`;
    run `check-recipe.sh` until it passes; prove it fails without a needed test.
 3. Write the names config; run `check-names.mjs` until `ok`.
-4. Add the recipe build and names check to CI.
+4. Run `check-structure.mjs` until `ok`.
+5. Add the recipe build, the names check and the structure check to CI.
 
 ## Pitfalls
 

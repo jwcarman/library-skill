@@ -1,6 +1,7 @@
 # The worked example: roux
 
-roux (https://github.com/jwcarman/roux) is a Spring Boot + React base for apps. Its skill is
+roux (https://github.com/jwcarman/roux) is a base for apps; these rounds ran when it was Spring Boot +
+React (0.3.x; it is Go since 0.4.0, and the file names below are from then). Its skill is
 `plugins/roux/skills/roux/`; its evals are `plugins/roux/evals/`; the full record of every
 measurement, rules and results, is `plugins/roux/evals/PROTOCOL.md`.
 

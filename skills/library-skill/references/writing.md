@@ -23,8 +23,12 @@ skills/<library>/
   file (package line, imports, the code, its tests), then the checks and the pitfalls. In roux,
   24 of 30 runs read the recipe and nothing else, so it carries everything the common job needs.
 - **Cards** (≤ ~1,000 words each), one per topic, in one fixed order: purpose, rules, names, steps,
-  example, check, pitfalls. One level deep: SKILL.md links every card; cards don't send the agent
-  on to a third file for something the job needs.
+  example, check, pitfalls (house style: one order makes every card searchable the same way). One
+  level deep: SKILL.md links every card; a card may name another for a different job, never for
+  something its own job needs (put that in the card).
+- **`## Contents`** first in any file over 100 lines, the recipe included: one item per `##`
+  heading, its exact text, then ` — ` and what it answers (`- Steps: the list's test — a query's
+  Go test`). SKILL.md tells the agent to read a non-start card's Contents, then only its section.
 
 ## Rules
 
@@ -57,7 +61,9 @@ skills/<library>/
 
 - Every failure cause has a line in the skill, where the agent copies from.
 - Every code block in the recipe is marked for the recipe build and builds.
-- SKILL.md and each file are within budget; sizes in the index match the files.
+- `node scripts/check-structure.mjs <skill dir>` ends `ok` (frontmatter, length, links, Contents,
+  sizes).
+- SKILL.md and each file are within budget.
 
 ## Pitfalls
 
